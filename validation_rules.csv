@@ -1,0 +1,19 @@
+column_name,rule,required,severity,allowed_values,min_value,max_value,min_date,max_date,pii,notes
+TXN_NO,not_blank,true,mandatory,,,,,,false,Transaction identifier; must not be blank.
+TXN_DATE,date,true,mandatory,,,,2025-12-01,2026-11-30,false,Transaction date within analysis year (Dec 2025 - Nov 2026); supports multiple observed formats.
+TYPE,allowed_values,true,mandatory,Kharid|Purchase|PUR|Bikri|Sale|Nikasi-Sale,,,,,false,Observed raw transaction types before standardisation.
+PARTY_CODE,not_blank,false,review,,,,,,false,Farmer/trader code; optional in raw export (80 blanks observed; requires review).
+PARTY_NAME,not_blank,true,mandatory,,,,,,true,PII: Farmer or buyer name; must not be blank in raw file and must NEVER appear in reports or logs.
+MOBILE,not_blank,false,review,,,,,,true,PII: Contact number; optional in raw file and must NEVER appear in reports or logs.
+VILLAGE,not_blank,false,review,,,,,,false,Farmer village; blank for trader sales.
+VARIETY,allowed_values,true,review,Pukhraj|Kufri Pukhraj|PUKHRAJ|Safed|Kufri Bahar|Bahar|Chipsona|Kufri Chipsona|3797|3797?|Laukar|Sinduri|Jyoti,,,,,false,Observed potato varieties; 3797? flagged as open point with client.
+GRADE,allowed_values,true,review,Gulla|Big|Bada|Large|Medium|Mid|Gola|Kirri|Small|Chhatta|Seed size,,,,,false,Observed potato size grades before standardisation to Gulla/Medium/Kirri.
+QTY,positive,true,mandatory,,0,,,,false,Quantity must be numeric and strictly greater than zero.
+UNIT,allowed_values,true,mandatory,Bags|Qtl|Kg,,,,,false,Observed quantity units before conversion to Quintals (BRD R5).
+RATE,positive,true,mandatory,,0,,,,false,Rate must be numeric and strictly greater than zero (under 100 is per kg per BRD Rule 2).
+AMOUNT,non_negative,true,mandatory,,0,,,,false,Transaction amount in INR must be numeric and non-negative.
+MARKET,allowed_values,false,review,Gate|Agra|AGRA|Agra Mandi|Farrukhabad|Azadpur|Direct,,,,,false,Market name; blank for some purchases.
+PAY_DATE,date,false,review,,,,2025-12-01,2027-03-31,false,Payment date; optional (unpaid rows are blank). Invalid calendar dates flagged for review.
+REMARKS,not_blank,false,review,,,,,,false,"Free-text notes (e.g. rotten bags, sprouting, loan adjusted, chamber shifted)."
+CHAMBER,allowed_values,false,review,1|2|3|4|Ch-2|IV,,,,,false,Cold storage chamber; optional/blank on some rows (IV = 4 open point).
+BAGS,positive,false,review,,0,,,,false,Bag count when supplied must be numeric and strictly greater than zero.

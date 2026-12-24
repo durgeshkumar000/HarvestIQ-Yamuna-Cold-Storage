@@ -1,7 +1,16 @@
-﻿venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
 .env
+.DS_Store
 
-data/
-*.duckdb
+# Keep confidential raw client data out of Git version control
+data/raw/*
+!data/raw/.gitkeep
+
+# Keep generated reports separate from source code
+reports/*
+!reports/.gitkeep
