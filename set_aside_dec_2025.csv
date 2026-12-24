@@ -1,0 +1,6 @@
+source_row_number,TXN_NO,TXN_DATE,TYPE,PARTY_CODE,PARTY_NAME,MOBILE,VILLAGE,VARIETY,GRADE,QTY,UNIT,RATE,AMOUNT,MARKET,PAY_DATE,REMARKS,CHAMBER,BAGS,row_status,status_reason
+58,YC10070,04/12/25,PUR,F1153,Shyam Nishad,9722699743,Kiraoli,Chipsona,Kirri,400,Bags,700,140149,,05/12/25,,,23,set_aside,Exact duplicate of source row 43
+73,YC10122,18-12-2025,PUR,F1341,Omprakash Singh,9888684200,Shamsabad,Bahar,Chhatta,150,Bags,700,52465,Gate,2026-01-32,rotten 3 bags,1,150,set_aside,Exact duplicate of source row 5
+74,YC10070,04/12/25,PUR,F1153,Demo,9722699743,Kiraoli,Chipsona,Kirri,1,Bags,700,140149,,05/12/25,,,23,set_aside,Demo entry
+163,YC10179,10/12/25,Bikri,T1,Demo,,,Kufri Pukhraj,Kirri,1,Kg,730,440463,Farrukhabad,14-12-2025,,3,343,set_aside,Demo entry
+192,YC10130,16-12-2025,Bikri,T5,test entry,,,CHIPSONA-1,Small,1,Qtl,770,461359,Agra Mandi,,,3,303,set_aside,Test entry
