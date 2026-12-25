@@ -1,0 +1,3 @@
+SELECT row_status, COUNT(*) AS total FROM raw_transactions_dec_2025 GROUP BY row_status;
+
+SELECT COUNT(*) AS total_rows, COUNT(*) FILTER (WHERE row_status='loaded') AS loaded, COUNT(*) FILTER (WHERE row_status='loaded with correction') AS corrected, COUNT(*) FILTER (WHERE row_status='set_aside') AS set_aside, COUNT(*) FILTER (WHERE row_status IS NULL OR TRIM(row_status)='') AS blank FROM raw_transactions_dec_2025;
