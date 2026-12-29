@@ -1,0 +1,14 @@
+# Business Measures Specification (For `design.md`)
+
+Every measure required by the BRD (Sections 7.4 and 7.5) is defined once in a dedicated SQL file under `sql/measures/` (per BRD R10) and materialized into a verified result table.
+
+| BRD Ref | Measure Name | SQL File | Input Columns Required | Business Logic / Formula |
+|---|---|---|---|---|
+| **R12** | Purchase Price vs. Agra Market | `sql/measures/m_purchase_vs_market.sql` | `txn_date`, `txn_type`, `variety_std`, `grade_std`, `qty_qtl`, `amount_inr`, `daily_public_prices.{price_date, market, min_price_qtl, modal_price_qtl, max_price_qtl}` | Weighted avg purchase price (`SUM(amount_inr)/SUM(qty_qtl)`) compared to Agra benchmark on the day: Gulla → Max, Medium → Modal, Kirri → Min (BRD Rule 3). |
+| **R13** | Sale Price vs. Market Modal | `sql/measures/m_sale_vs_market.sql` | `txn_date`, `txn_type`, `market_std`, `variety_std`, `grade_std`, `qty_qtl`, `amount_inr`, `daily_public_prices.{price_date, market, modal_price_qtl}` | Weighted avg sale price per quintal compared to the modal price of the market sold in (Agra / Farrukhabad). |
+| **R14** | Payment Delays (Farmers & Buyers) | `sql/measures/m_payment_delays.sql` | `txn_month`, `txn_type`, `txn_date`, `pay_date`, `payment_delay_days` | Average, min, and max days between `txn_date` and `pay_date`, grouped by month and transaction type (`Purchase` = farmer delay; `Sale` = buyer delay). |
+| **R15** | Monthly Volume Bought & Sold | `sql/measures/m_monthly_volume.sql` | `txn_month`, `txn_type`, `qty_qtl`, `bags_std` | Total quintals and 50 kg bags purchased and sold per month (BRD Rule 1: 1 bag = 50 kg = 0.5 qtl). |
+| **R16** | Monthly Closing Stock by Chamber | `sql/measures/m_monthly_stock_by_chamber.sql` | `txn_month`, `chamber_std`, `txn_type`, `qty_qtl`, `rotten_qtl` | Running cumulative stock (`purchases - sales - written_off_qtl`) at month-end per chamber. |
+| **R17** | Storage Loss (Weight & Write-offs) | `sql/measures/m_storage_loss.sql` | `txn_month`, `txn_type`, `qty_qtl`, `rotten_bags`, `rotten_qtl`, `remarks` | Bags/quintals written off from remarks (`rotten X bags`), sprouting count, and standard monthly weight loss rate (1.0% Mar–Jun, 1.5% Jul–Nov per BRD Rule 4). |
+| **R18** | Storage Result & Margins | `sql/measures/m_storage_result.sql` | `variety_std`, `grade_std`, `txn_type`, `qty_qtl`, `bags_std`, `rotten_qtl`, `amount_inr` | Sale value less purchase value less chamber cost (₹28/bag/month per BRD Rule 5), reported in total INR and per quintal sold. |
+| **R19** | Agra Weekly Arrivals & Prices | `sql/measures/m_agra_weekly_arrivals_prices.sql` | `daily_public_prices.{price_date, market, arrivals_tonnes, min_price_qtl, modal_price_qtl, max_price_qtl}` | Weekly total Agra arrivals beside average min, modal, and max prices from March to November (Should-Have). |
