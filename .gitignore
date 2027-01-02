@@ -1,6 +1,15 @@
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
+venv/
+.env
+.DS_Store
+
+# Keep confidential raw client data & generated outputs out of Git
 data/raw/*
 !data/raw/.gitkeep
-outputs/measures/*.duckdb
+reports/*
+!reports/.gitkeep
+outputs/measures/*
+!outputs/measures/.gitkeep
